@@ -1,0 +1,713 @@
+
+        
+        
+           <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدولة التقدم و المتابعة للدورة التأهيلية</title>
+    
+    <!-- Import Google Fonts that work across devices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1a3a6b;
+            --secondary-color: #f39c12;
+            --accent-color: #27ae60;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --danger-color: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            min-height: 100vh;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 100px;
+            height: 100px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            width: 150px;
+            height: 150px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .sticker {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin: 5px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .selection-container {
+            margin-bottom: 30px;
+        }
+        
+        .selection-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            text-align: center;
+        }
+        
+        .options {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .option {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background-color: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0 5px;
+        }
+        
+        .option:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .option.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .option i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .code-container {
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .code-container.active {
+            display: block;
+        }
+        
+        .code-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #e67e22;
+        }
+        
+        .error-message {
+            color: var(--danger-color);
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .error-message.active {
+            display: block;
+        }
+        
+        .result-container {
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .result-container.active {
+            display: block;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th, td {
+            padding: 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+            font-size: 12px;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .certificate-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            margin: 20px auto;
+            transition: background-color 0.3s;
+        }
+        
+        .certificate-btn:hover {
+            background-color: #229954;
+        }
+        
+        /* Mobile Certificate Modal */
+        .certificate-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: none;
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        .certificate-modal.active {
+            display: block;
+        }
+        
+        .certificate {
+            width: 100%;
+            max-width: 480px;
+            margin: 20px auto;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: 10px solid transparent;
+            border-image: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-color)) 1;
+            padding: 20px;
+            position: relative;
+            text-align: center;
+            color: var(--dark-color);
+            border-radius: 5px;
+        }
+        
+        .certificate-header {
+            margin-bottom: 20px;
+        }
+        
+        .certificate-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        
+        .certificate-subtitle {
+            font-size: 18px;
+            color: var(--secondary-color);
+        }
+        
+        .certificate-content {
+            margin: 20px 0;
+        }
+        
+        .certificate-text {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        .certificate-student {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+        
+        .certificate-rating {
+            font-size: 18px;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .certificate-footer {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+        
+        .certificate-seal {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 10px;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .close-certificate {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        
+        @media (min-width: 481px) {
+            .certificate {
+                max-width: 800px;
+                padding: 40px;
+                border-width: 20px;
+            }
+            
+            .certificate-title {
+                font-size: 28px;
+            }
+            
+            .certificate-subtitle {
+                font-size: 20px;
+            }
+            
+            .certificate-text {
+                font-size: 18px;
+            }
+            
+            .certificate-student {
+                font-size: 24px;
+            }
+            
+            .certificate-rating {
+                font-size: 20px;
+            }
+            
+            .certificate-footer {
+                font-size: 16px;
+            }
+            
+            .certificate-seal {
+                width: 80px;
+                height: 80px;
+                font-size: 12px;
+                bottom: 40px;
+            }
+            
+            th, td {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>جدولة التقدم و المتابعة</h1>
+            <div class="subtitle">للدورة التأهيلية</div>
+            <div class="stickers">
+                <span class="sticker"><i class="fas fa-graduation-cap"></i> تعليم</span>
+                <span class="sticker"><i class="fas fa-chart-line"></i> تقدم</span>
+                <span class="sticker"><i class="fas fa-award"></i> تأهيل</span>
+            </div>
+        </header>
+        
+        <div class="selection-container">
+            <h2 class="selection-title">اختر نوع الدورة</h2>
+            <div class="options">
+                <div class="option" id="group-option">
+                    <i class="fas fa-users"></i>
+                    <div>دورات جماعية</div>
+                </div>
+                <div class="option" id="individual-option">
+                    <i class="fas fa-user"></i>
+                    <div>دورات فردية</div>
+                </div>
+            </div>
+            
+            <div class="code-container" id="group-code">
+                <input type="text" class="code-input" id="group-code-input" placeholder="أدخل رمز الدورة الجماعية">
+                <button class="submit-btn" id="group-submit">عرض النتائج</button>
+                <div class="error-message" id="group-error">الرمز الذي أدخلته غير صحيح</div>
+            </div>
+            
+            <div class="code-container" id="individual-code">
+                <input type="text" class="code-input" id="individual-code-input" placeholder="أدخل رمز الدورة الفردية">
+                <button class="submit-btn" id="individual-submit">عرض النتائج</button>
+                <div class="error-message" id="individual-error">الرمز الذي أدخلته غير صحيح</div>
+            </div>
+        </div>
+        
+        <div class="result-container" id="result">
+            <!-- Results will be inserted here -->
+        </div>
+    </div>
+    
+    <!-- Certificate Modal -->
+    <div class="certificate-modal" id="certificate-modal">
+        <div class="certificate">
+            <button class="close-certificate" id="close-certificate">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="certificate-header">
+                <div class="certificate-title">شهادة إتمام دورة</div>
+                <div class="certificate-subtitle">الدورة التأهيلية</div>
+            </div>
+            
+            <div class="certificate-content">
+                <div class="certificate-text">تمنح هذه الشهادة للطالب/ة</div>
+                <div class="certificate-student" id="certificate-name">اسم الطالب</div>
+                <div class="certificate-text">بإتمامه/ها بنجاح الدورة التأهيلية</div>
+                <div class="certificate-rating" id="certificate-rating">التقييم النهائي: ممتاز</div>
+            </div>
+            
+            <div class="certificate-footer">
+                <div class="certificate-author">المؤلف: مهدي</div>
+                <div class="certificate-date" id="certificate-date">التاريخ: 01/01/2023</div>
+            </div>
+            
+            <div class="certificate-seal">ختم رسمي</div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const groupOption = document.getElementById('group-option');
+            const individualOption = document.getElementById('individual-option');
+            const groupCode = document.getElementById('group-code');
+            const individualCode = document.getElementById('individual-code');
+            const groupSubmit = document.getElementById('group-submit');
+            const individualSubmit = document.getElementById('individual-submit');
+            const groupError = document.getElementById('group-error');
+            const individualError = document.getElementById('individual-error');
+            const resultContainer = document.getElementById('result');
+            const certificateModal = document.getElementById('certificate-modal');
+            const closeCertificate = document.getElementById('close-certificate');
+            
+            // Set current date for certificate
+            const currentDate = new Date();
+            const formattedDate = `${currentDate.getDate()}/${currentDate.getMonth() + 1}/${currentDate.getFullYear()}`;
+            document.getElementById('certificate-date').textContent = `التاريخ: ${formattedDate}`;
+            
+            // Selection handlers
+            groupOption.addEventListener('click', function() {
+                groupOption.classList.add('active');
+                individualOption.classList.remove('active');
+                groupCode.classList.add('active');
+                individualCode.classList.remove('active');
+                resultContainer.classList.remove('active');
+            });
+            
+            individualOption.addEventListener('click', function() {
+                individualOption.classList.add('active');
+                groupOption.classList.remove('active');
+                individualCode.classList.add('active');
+                groupCode.classList.remove('active');
+                resultContainer.classList.remove('active');
+            });
+            
+            // Group code submission
+            groupSubmit.addEventListener('click', function() {
+                const code = document.getElementById('group-code-input').value;
+                
+                if (code === 'LMGR2010') {
+                    groupError.classList.remove('active');
+                    showGroupResults();
+                } else {
+                    groupError.classList.add('active');
+                }
+            });
+            
+            // Individual code submission
+            individualSubmit.addEventListener('click', function() {
+                const code = document.getElementById('individual-code-input').value;
+                
+                if (code === 'MOHA@1') {
+                    individualError.classList.remove('active');
+                    showIndividualResults('محمد مجنون', 'very good', 'excellent', '9/10', '6,5/10', '8/10', '7/10');
+                } else if (code === 'CHAIMA#1') {
+                    individualError.classList.remove('active');
+                    showIndividualResults('شيماء لطرش', 'medium', 'very good', '7,5/10', '8/10', '8,56/10', '4/10');
+                } else if (code === 'AHM1ED') {
+                    individualError.classList.remove('active');
+                    showIndividualResults('أحمد عوايجية', 'good', 'very good', '7/10', '8/10', '10/10', '9,5/10');
+                } else {
+                    individualError.classList.add('active');
+                }
+            });
+            
+            // Close certificate modal
+            closeCertificate.addEventListener('click', function() {
+                certificateModal.classList.remove('active');
+            });
+            
+            // Close modal when clicking outside
+            certificateModal.addEventListener('click', function(e) {
+                if (e.target === certificateModal) {
+                    certificateModal.classList.remove('active');
+                }
+            });
+            
+            // Show group results
+            function showGroupResults() {
+                let html = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الطلاب</th>
+                                <th>نقاط التمكن في الرياضيات</th>
+                                <th>نقاط التمكن في العلوم الفيزيائية</th>
+                                <th>إنضباط الفوج</th>
+                                <th>المشاركة و التفاعل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ريتاج تركي</td>
+                                <td>
+                                    الدوال من المفهوم إلى التطبيق<br>
+                                    الهندسة التحليلية و الهندسة المستوية<br>
+                                    طريقة دراسة إشارة عبارة جبرية<br>
+                                    المعادلات من الدرجة الثانية<br>
+                                    مجموعات الاعداد
+                                </td>
+                                <td>
+                                    مبادئ الكيمياء الاساسية<br>
+                                    البروتوكولات التجريبية<br>
+                                    المنهجية الصحيحة في التمارين و الهيكلة العامة لموضوع فيزياء<br>
+                                    موازنة معادلات كيميائية
+                                </td>
+                                <td>8,5/10</td>
+                                <td>2/10</td>
+                            </tr>
+                            <tr>
+                                <td>شيماء لطرش</td>
+                                <td>
+                                    الدوال من المفهوم إلى التطبيق<br>
+                                    الهندسة التحليلية و الهندسة المستوية<br>
+                                    طريقة دراسة إشارة عبارة جبرية<br>
+                                    المعادلات من الدرجة الثانية<br>
+                                    مجموعات الاعداد
+                                </td>
+                                <td>
+                                    مبادئ الكيمياء الاساسية<br>
+                                    البروتوكولات التجريبية<br>
+                                    المنهجية الصحيحة في التمارين و الهيكلة العامة لموضوع فيزياء<br>
+                                    موازنة معادلات كيميائية
+                                </td>
+                                <td>8,5/10</td>
+                                <td>2/10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+                
+                resultContainer.innerHTML = html;
+                resultContainer.classList.add('active');
+            }
+            
+            // Show individual results
+            function showIndividualResults(name, initialLevel, finalLevel, mathRating, physicsRating, discipline, participation) {
+                let html = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الطالب</th>
+                                <th>نقاط التمكن في الرياضيات</th>
+                                <th>نقاط التمكن في العلوم الفيزيائية</th>
+                                <th>إنضباط الفوج</th>
+                                <th>المشاركة و التفاعل</th>
+                                <th>المستوى الاول</th>
+                                <th>المستوى في نهاية الدورة</th>
+                                <th>تقييم الرياضيات</th>
+                                <th>تقييم الفيزياء</th>
+                                <th>الانضباط</th>
+                                <th>المشاركة و التفاعل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>${name}</td>
+                                <td>
+                                    الدوال من المفهوم إلى التطبيق<br>
+                                    الهندسة التحليلية و الهندسة المستوية<br>
+                                    طريقة دراسة إشارة عبارة جبرية<br>
+                                    المعادلات من الدرجة الثانية<br>
+                                    مجموعات الاعداد
+                                </td>
+                                <td>
+                                    مبادئ الكيمياء الاساسية<br>
+                                    البروتوكولات التجريبية<br>
+                                    المنهجية الصحيحة في التمارين و الهيكلة العامة لموضوع فيزياء<br>
+                                    موازنة معادلات كيميائية
+                                </td>
+                                <td>8,5/10</td>
+                                <td>2/10</td>
+                                <td>${initialLevel}</td>
+                                <td>${finalLevel}</td>
+                                <td>${mathRating}</td>
+                                <td>${physicsRating}</td>
+                                <td>${discipline}</td>
+                                <td>${participation}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <button class="certificate-btn" id="generate-certificate">
+                        إستخراج شهادة الدورة
+                    </button>
+                `;
+                
+                resultContainer.innerHTML = html;
+                resultContainer.classList.add('active');
+                
+                // Certificate display
+                document.getElementById('generate-certificate').addEventListener('click', function() {
+                    displayCertificate(name, finalLevel);
+                });
+            }
+            
+            // Display certificate in modal
+            function displayCertificate(studentName, rating) {
+                // Update certificate details
+                document.getElementById('certificate-name').textContent = studentName;
+                
+                // Convert English rating to Arabic
+                let arabicRating = '';
+                if (rating === 'excellent') {
+                    arabicRating = 'ممتاز';
+                } else if (rating === 'very good') {
+                    arabicRating = 'جيد جداً';
+                } else if (rating === 'good') {
+                    arabicRating = 'جيد';
+                } else if (rating === 'medium') {
+                    arabicRating = 'متوسط';
+                }
+                
+                document.getElementById('certificate-rating').textContent = `التقييم النهائي: ${arabicRating}`;
+                
+                // Show certificate modal
+                certificateModal.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
